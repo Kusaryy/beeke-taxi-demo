@@ -1,0 +1,195 @@
+@font-face{font-family:"D-DIN";src:url(fonts/D-DIN.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"D-DIN";src:url(fonts/D-DIN-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  --gelb:#ffcc00;      /* Ortstafel */
+  --schwarz:#000;
+  --rot:#c1121c;       /* Schrägbalken */
+  --blau:#00507c;      /* Autobahn */
+  --wiese:#e3ecd2;     /* Karte */
+  --wasser:#9fcbe2;
+  --grau:#4d5357;
+  --linie:#c9cecb;
+  --rand:clamp(1.25rem,4.5vw,4.5rem);
+  --spalte:min(35rem,42vw);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem;-webkit-text-size-adjust:100%}
+body{font:400 1.1875rem/1.5 "D-DIN","DIN Alternate","Bahnschrift",sans-serif;color:var(--schwarz);background:#fff;overflow-x:clip}
+h1,h2,h3{line-height:1.08;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(2.5rem,1.4rem + 3.5vw,4.25rem);letter-spacing:-.015em}
+h1 span{display:block}
+h2{font-size:clamp(2rem,1.35rem + 2.2vw,3.25rem);letter-spacing:-.01em}
+h3{font-size:1.375rem;line-height:1.25}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.08em}
+:focus-visible{outline:4px solid var(--blau);outline-offset:3px}
+.sprung{position:absolute;left:-999rem;z-index:20;background:#fff;padding:.75rem 1rem}
+.sprung:focus{left:1rem;top:1rem}
+
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:3.5rem;padding:.5rem 1.5rem;border:3px solid var(--schwarz);border-radius:.5rem;background:#fff;color:var(--schwarz);font-family:inherit;font-weight:700;font-size:1.1875rem;line-height:1.2;text-decoration:none;cursor:pointer}
+.knopf-voll{background:var(--schwarz);color:#fff}
+.knopf:hover{background:var(--gelb);color:var(--schwarz)}
+.knopf-hell{border-color:#fff}
+
+/* Kopf */
+.kopf{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:2rem;min-height:4.5rem;padding:.5rem var(--rand);background:#fff}
+.marke{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:1.75rem;line-height:1;text-decoration:none;letter-spacing:-.01em}
+.dachschild{padding:.28rem .7rem .22rem;background:linear-gradient(#ffe066,#ffcc00 55%,#f2b900);border:.16rem solid #000;border-radius:.5rem .5rem .2rem .2rem;font-size:1.25rem;letter-spacing:.06em;box-shadow:0 .14rem 0 #8d9396}
+.kopf nav{display:flex;gap:1.75rem;margin-left:auto}
+.kopf nav a{text-decoration:none;padding:.75rem 0}
+.kopf nav a:hover{text-decoration:underline}
+.kopf-tel{font-weight:700;font-size:1.375rem;text-decoration:none;padding:.5rem 0}
+
+/* Start */
+.start{position:relative;display:grid;grid-template-columns:var(--spalte) 1fr;grid-template-rows:auto 1fr auto;min-height:calc(100svh - 4.5rem);background:var(--wiese);padding-left:var(--rand)}
+.karte{position:absolute;inset:0}
+.karte canvas{display:block;width:100%;height:100%}
+.start-text,.schild-platz{position:relative;grid-column:1}
+.start-text{padding-top:clamp(1.75rem,4.5vh,3.5rem)}
+.vorspann{margin-top:1rem;font-size:1.375rem;line-height:1.4;max-width:32ch;text-wrap:balance}
+.knoepfe{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+
+.schild-platz{align-self:end;padding-top:2rem}
+.schild{position:relative;z-index:1;border-radius:1.1rem;padding:.4rem;background:linear-gradient(160deg,#fff,#e9ebea 60%,#fbfbfa);box-shadow:0 0 0 1px #9aa0a2,0 2px 0 1px #7d8487,0 1.1rem 1.8rem -.7rem rgb(30 40 20/.6)}
+.schild>div{position:relative;background:linear-gradient(170deg,#ffd633,#ffcc00 45%,#f7c200);border:.3rem solid var(--schwarz);display:flex;align-items:center;justify-content:center}
+.schild-oben{border-radius:.8rem .8rem 0 0;border-bottom-width:.15rem!important;gap:1rem;padding:1rem 1.25rem;min-height:6.75rem;justify-content:flex-start!important;font-size:clamp(1.5rem,2.35vw,2.125rem);line-height:1.1}
+.schild-oben .pfeil{height:3.6rem;flex:none}
+.schild-km{margin-left:auto;white-space:nowrap}
+.schild-unten{border-radius:0 0 .8rem .8rem;border-top-width:.15rem!important;min-height:8rem;overflow:hidden;font-weight:700;font-size:clamp(2.75rem,5vw,4.5rem);line-height:1}
+.strich{position:absolute;inset:0;width:100%;height:100%}
+.strich path{stroke:var(--rot);stroke-width:11;fill:none}
+.pfosten{height:clamp(1.5rem,6vh,4rem);margin:0 18%;background:linear-gradient(90deg,#666d70,#c9cfd1 35%,#9aa1a4 60%,#5c6366) left/1.1rem 100% no-repeat,linear-gradient(90deg,#666d70,#c9cfd1 35%,#9aa1a4 60%,#5c6366) right/1.1rem 100% no-repeat;box-shadow:none}
+
+.ziele{position:relative;grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);margin-left:calc(-1*var(--rand));border:0;padding:0 var(--rand);background:#fff}
+.ziele legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ziele label{position:relative;cursor:pointer}
+.ziele input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.ziele span{display:block;padding:1.1rem .75rem 1.2rem 0;border-top:.5rem solid transparent}
+.ziele b,.ziele small{display:block}
+.ziele b{font-size:1.25rem;line-height:1.2}
+.ziele small{font-size:1.0625rem;color:var(--grau)}
+.ziele label:hover b{text-decoration:underline;text-underline-offset:.18em}
+.ziele input:checked+span{border-top-color:var(--gelb)}
+.ziele input:focus-visible+span{outline:4px solid var(--blau);outline-offset:-4px}
+
+.quelle{position:absolute;right:0;top:0;padding:.15rem .5rem;background:rgb(255 255 255/.8);font-size:.8125rem;line-height:1.3;color:var(--grau)}
+
+/* Krankenfahrten */
+.kranken{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,7rem);padding:clamp(4rem,9vw,8rem) var(--rand);background:var(--blau) url(bilder/krankenweg.webp) center/cover;color:#fff}
+.kranken-kopf p{margin-top:1.5rem;font-size:1.375rem;line-height:1.45;max-width:34ch}
+.kranken :focus-visible{outline-color:#fff}
+.kranken ol{list-style:none;padding:0;counter-reset:s;margin-top:1.75rem}
+.kranken li{counter-increment:s;position:relative;padding:0 0 2rem 4.25rem;max-width:34rem}
+.kranken li::before{content:counter(s);position:absolute;left:0;top:-.15rem;width:2.75rem;height:2.75rem;border-radius:.5rem;background:#fff;color:var(--blau);font-weight:700;font-size:1.5rem;display:grid;place-items:center}
+.kranken li:not(:last-child)::after{content:"";position:absolute;left:1.25rem;top:2.9rem;bottom:.45rem;width:.25rem;background:repeating-linear-gradient(#fff 0 .6rem,transparent .6rem 1.1rem)}
+.kranken li:last-child{padding-bottom:0}
+.kranken li b{display:block;font-size:1.25rem}
+
+/* Weitere Fahrten: Wegweiser */
+.fahrten{padding:clamp(4rem,9vw,8rem) var(--rand) 0}
+.fahrten dl{position:relative;display:grid;gap:1.5rem;margin-top:3.5rem;padding-bottom:3.5rem}
+.fahrten dl::before{content:"";position:absolute;left:7rem;top:-1.25rem;bottom:-1.4rem;z-index:1;width:1.1rem;background:linear-gradient(90deg,#666d70,#c9cfd1 35%,#9aa1a4 60%,#5c6366);border-radius:.3rem .3rem 0 0}
+.fahrten dl>div{position:relative;z-index:2;display:grid;grid-template-columns:minmax(27rem,5fr) 7fr;gap:clamp(1.5rem,5vw,5rem);align-items:center}
+.fahrten dt{position:relative;display:flex;align-items:center;min-height:5.75rem;padding:.5rem 3.75rem .5rem 1.75rem;background:var(--schwarz);clip-path:polygon(0 0,calc(100% - 2.5rem) 0,100% 50%,calc(100% - 2.5rem) 100%,0 100%);font-weight:700;font-size:clamp(1.75rem,2.4vw,2.125rem);line-height:1.1;isolation:isolate}
+.fahrten dt::before{content:"";position:absolute;inset:.28rem .42rem .28rem .28rem;z-index:-1;background:#fff;clip-path:polygon(0 0,calc(100% - 2.35rem) 0,100% 50%,calc(100% - 2.35rem) 100%,0 100%)}
+.fahrten dd{max-width:34rem;font-size:1.375rem;line-height:1.4}
+
+/* Straße: Das Taxi fährt beim Scrollen mit */
+.strasse{position:relative;height:16rem;overflow:hidden;border:solid #a9c88f;border-width:2.5rem 0;background:linear-gradient(#fff,#fff) 0 .55rem/100% .22rem no-repeat,linear-gradient(#fff,#fff) 0 calc(100% - .55rem)/100% .22rem no-repeat,repeating-linear-gradient(90deg,#fff 0 4rem,transparent 4rem 8rem) 0 50%/100% .25rem no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='a'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .5 0 0 0 -.16'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23a)' opacity='.35'/%3E%3C/svg%3E"),#45494c}
+.strasse canvas{position:absolute;left:0;bottom:.35rem;width:11rem;will-change:transform}
+
+/* Anfrage */
+.anfrage{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2.5rem clamp(2rem,5vw,5rem);align-items:start;padding:clamp(4rem,8vw,7rem) var(--rand);background:var(--wiese)}
+.anfrage-kopf{grid-column:1/-1}
+.anfrage-kopf p{margin-top:1rem;max-width:38rem}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.breit{grid-column:1/-1}
+.feld label{display:block;font-weight:700;margin-bottom:.35rem}
+.feld input,.feld select{width:100%;min-height:3.5rem;padding:.5rem .9rem;border:2px solid var(--grau);border-radius:.5rem;background:#fff;color:inherit;font:inherit}
+.feld input::placeholder{color:#6a7074}
+.haken{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem}
+.haken label{display:flex;align-items:center;gap:.6rem;min-height:2.75rem;cursor:pointer}
+.haken input{width:1.5rem;height:1.5rem;accent-color:var(--schwarz)}
+.zettel{position:relative;background:#fff;padding:2rem 1.75rem 2.25rem;filter:drop-shadow(0 .9rem 1.1rem rgb(40 60 20/.22));--z:.55rem;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 0/calc(2*var(--z)) 100%;mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/calc(2*var(--z)) 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(2*var(--z)) 51% repeat-x}
+.zettel h3{font-size:1.625rem}
+.zettel output{display:block;margin:1rem 0 1.5rem;border-top:.15rem solid #000}
+.zettel output span{display:grid;grid-template-columns:6rem 1fr;gap:.75rem;padding:.55rem 0;border-bottom:1px solid var(--linie)}
+.zettel output b{font-weight:400;color:var(--grau)}
+.zettel output i{font-style:normal;overflow-wrap:anywhere}
+.zettel output .offen i{color:#6a7074}
+.zettel .knopf{width:100%}
+.fehler{color:var(--rot);font-weight:700}
+.fehler:not(:empty){margin-bottom:1rem}
+.klein{margin-top:1rem;font-size:1rem;color:var(--grau)}
+
+/* Kontakt */
+.kontakt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:46rem}
+.kontakt-text{align-self:center;padding:clamp(3rem,6vw,6rem) clamp(1.5rem,4vw,4rem) clamp(3rem,6vw,6rem) var(--rand)}
+.ort{position:relative;overflow:hidden;background:#eef0dd}
+.ort img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hier{position:absolute;left:50%;top:50%;margin:0;transform:translate(-50%,-3.4rem);font-weight:700;font-size:1.625rem;line-height:1;white-space:nowrap;text-shadow:0 0 .3rem #fff,0 0 .3rem #fff,0 0 .3rem #fff,0 0 .3rem #fff}
+.hier::after{content:"";position:absolute;left:50%;top:2.5rem;width:1.75rem;height:1.75rem;transform:translateX(-50%);border:.4rem solid #000;border-radius:50%;background:var(--gelb);box-shadow:0 0 0 .2rem #fff,0 .4rem .7rem rgb(0 0 0/.4)}
+.heimkehr{position:absolute;right:clamp(1.25rem,3vw,3rem);bottom:0;width:clamp(13rem,25vw,23rem)}
+.heimkehr .pfosten{height:4.5rem}
+.ortstafel{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;aspect-ratio:3/2;border-radius:1rem;background:linear-gradient(170deg,#ffd633,#ffcc00 45%,#f7c200);border:.3rem solid var(--schwarz);outline:.35rem solid #f4f5f4;box-shadow:0 0 0 .42rem #9aa0a2,0 1.2rem 1.8rem -.4rem rgb(30 40 20/.6)}
+.ortstafel b{font-size:clamp(2.25rem,4.3vw,3.9rem);line-height:1.1}
+.ortstafel span{font-size:clamp(1rem,1.5vw,1.375rem);line-height:1.2}
+.kontakt-text p{margin-top:1.25rem;max-width:36rem}
+address{display:grid;gap:.75rem;justify-items:start;margin-top:2rem;font-style:normal}
+address .gross{font-weight:700;font-size:clamp(2.25rem,4vw,3.25rem);line-height:1.1;text-decoration:none}
+
+.fuss{display:flex;flex-wrap:wrap;gap:.5rem 2rem;padding:1.75rem var(--rand);border-top:1px solid var(--linie);font-size:1rem;color:var(--grau)}
+.anrufleiste{display:none}
+
+/* Textseiten */
+.text{max-width:44rem;padding:clamp(2.5rem,6vw,5rem) var(--rand)}
+.text h2{font-size:1.5rem;margin-top:2.25rem}
+.text p{margin-top:.75rem}
+
+@media (min-width:62.01rem) and (max-width:80rem){h1{font-size:3.1rem}.kopf nav{gap:1.25rem}}
+@media (max-width:62rem){
+  .schild-unten{font-size:clamp(3rem,10vw,5rem)}
+  .kopf nav{display:none}
+  .kopf-tel{margin-left:auto}
+  .start{display:flex;flex-direction:column;padding:0 var(--rand);min-height:0}
+  .quelle{top:auto;bottom:0}
+  .karte{position:relative;inset:auto;order:3;height:22rem;margin:0 calc(-1*var(--rand))}
+  .start-text{order:1}
+  .schild-platz{order:2;align-self:stretch;padding-top:2rem;margin-bottom:-4.5rem;z-index:2}
+  .pfosten{height:4.5rem}
+  .ziele{order:4;margin:0 calc(-1*var(--rand));grid-template-columns:1fr;padding-block:.5rem}
+  .ziele span{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:3.25rem;padding:.35rem 0 .35rem 1rem;border-top:0;border-left:.5rem solid transparent}
+  .ziele input:checked+span{border-left-color:var(--gelb)}
+  .ziele small{white-space:nowrap}
+  .kranken,.anfrage,.kontakt,.fahrten dl>div{grid-template-columns:minmax(0,1fr)}
+  .fahrten dl>div{gap:.75rem}
+  .fahrten dl{gap:2rem}
+  .fahrten dl::before{left:3rem}
+  .fahrten dt{max-width:27rem}
+  .fahrten dd{position:relative;background:#fff;padding:.25rem 0}
+  .kontakt{min-height:0}
+  .kontakt-text{padding-right:var(--rand)}
+  .ort{height:30rem}
+  .ort .quelle{top:0;bottom:auto}
+  .hier{top:38%}
+  .ort img{height:124%;top:-24%;bottom:auto}
+}
+@media (max-width:40rem){
+  .marke{font-size:1.5rem}.dachschild{font-size:1.0625rem}
+  .strasse{height:12rem;border-width:2rem 0}
+  .strasse canvas{width:8.5rem}
+  .heimkehr .pfosten{height:2.5rem}
+  .knoepfe .knopf{flex:1 1 100%}
+  .schild-oben{min-height:5.25rem;padding:.75rem .9rem;gap:.7rem;font-size:1.4rem}
+  .schild-oben .pfeil{height:2.6rem}
+  .schild-unten{min-height:6rem;font-size:3rem}
+  .strich path{stroke-width:8}
+  .anrufleiste{position:fixed;z-index:9;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;min-height:3.75rem;padding-bottom:env(safe-area-inset-bottom);background:var(--gelb);font-weight:700;font-size:1.25rem;text-decoration:none}
+  .fahrten dt{font-size:1.5rem;min-height:4.25rem}
+  .fuss{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom))}
+}
+@media (max-width:22rem){form{grid-template-columns:minmax(0,1fr)}h1{font-size:2.05rem}.kopf{gap:.75rem}.kopf-tel{font-size:1.125rem}.marke{font-size:1.3rem}.schild-oben{font-size:1.15rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.strasse,.ort,.karte,.anrufleiste,.kopf nav,.anfrage,.ziele{display:none}.kranken{background:#fff;color:#000}}
+
+.entwurf{background:#000;color:#fff;text-align:center;font-size:.875rem;line-height:1.3;padding:.4rem 1rem}

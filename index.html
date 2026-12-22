@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>beeke Taxi in Scheeßel: Krankenfahrten, Flughafen, Alltag</title>
+<meta name="description" content="Taxi in Scheeßel: Fahrten zu Dialyse, Bestrahlung und Chemotherapie, Rollstuhlfahrten, Flughäfen Hamburg, Bremen und Hannover. Telefon 04263 9850110.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffcc00">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+<p class="entwurf">Gestaltungsentwurf, nicht die offizielle Website von beeke Taxi</p>
+<header class="kopf">
+  <a class="marke" href="#start" aria-label="beeke Taxi, Startseite"><span>beeke</span><span class="dachschild">TAXI</span></a>
+  <nav aria-label="Hauptnavigation">
+    <a href="#krankenfahrten">Krankenfahrten</a>
+    <a href="#fahrten">Weitere Fahrten</a>
+    <a href="#anfrage">Fahrt anfragen</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+  <a class="kopf-tel" href="tel:+4942639850110">04263 9850110</a>
+</header>
+
+<main id="inhalt">
+  <section class="start" id="start">
+    <div class="karte"><canvas id="karte" role="img" aria-label="Straßenkarte mit der Strecke von Scheeßel zum gewählten Ziel"></canvas><p class="quelle">© <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap-Mitwirkende</a>, © <a href="https://openmaptiles.org/" rel="noopener">OpenMapTiles</a></p></div>
+
+    <div class="start-text">
+      <h1><span>Raus aus Scheeßel.</span> <span>Und wieder zurück.</span></h1>
+      <p class="vorspann">Zur Behandlung, zum Flughafen, zum Zug. Rufen Sie an, wir fahren Sie.</p>
+      <p class="knoepfe">
+        <a class="knopf knopf-voll" href="tel:+4942639850110">04263 9850110 anrufen</a>
+        <a class="knopf" href="#anfrage">Fahrt anfragen</a>
+      </p>
+    </div>
+
+    <div class="schild-platz">
+      <div class="schild" aria-live="polite">
+        <div class="schild-oben">
+          <svg class="pfeil" viewBox="0 0 40 60" aria-hidden="true"><path d="M20 2 37 26 26.500 21.500V58h-13V21.500L3 26Z"/></svg>
+          <span id="schild-ziel">Flughafen Hamburg</span>
+          <span class="schild-km"><span id="schild-km">82</span> km</span>
+        </div>
+        <div class="schild-unten">
+          <span>Scheeßel</span>
+          <svg class="strich" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 100 0" vector-effect="non-scaling-stroke"/></svg>
+        </div>
+      </div>
+      <div class="pfosten" aria-hidden="true"></div>
+    </div>
+
+    <fieldset class="ziele" id="ziele">
+      <legend>Entfernung ab Scheeßel</legend>
+      <label><input type="radio" name="ziel" value="ham" checked><span><b>Flughafen Hamburg</b><small></small></span></label>
+      <label><input type="radio" name="ziel" value="bre"><span><b>Flughafen Bremen</b><small></small></span></label>
+      <label><input type="radio" name="ziel" value="haj"><span><b>Flughafen Hannover</b><small></small></span></label>
+      <label><input type="radio" name="ziel" value="hhbf"><span><b>Hamburg Hbf</b><small></small></span></label>
+      <label><input type="radio" name="ziel" value="row"><span><b>Klinikum Rotenburg</b><small></small></span></label>
+    </fieldset>
+  </section>
+
+  <section class="kranken" id="krankenfahrten">
+    <div class="kranken-kopf">
+      <h2>Zur Dialyse, Bestrahlung oder Chemotherapie</h2>
+      <p>Wer regelmäßig zur Behandlung muss, hat genug im Kopf. Um Hin- und Rückweg kümmern wir uns, auch mit dem Rollstuhl.</p>
+      <p><a class="knopf knopf-hell" href="tel:+4942639850110">Krankenfahrt besprechen</a></p>
+    </div>
+    <div class="kranken-weg">
+      <h3>So kommt die Fahrt über die Krankenkasse zustande</h3>
+      <ol>
+        <li><b>Verordnung holen.</b> Ihre Arztpraxis stellt die „Verordnung einer Krankenbeförderung“ aus.</li>
+        <li><b>Genehmigen lassen.</b> Für Fahrten zu Dialyse, Bestrahlung und Chemotherapie muss die Krankenkasse vorher zustimmen. Reichen Sie die Verordnung dort ein.</li>
+        <li><b>Termine durchgeben.</b> Rufen Sie uns mit Ihren Behandlungszeiten an. Sagen Sie gleich dazu, ob ein Rollstuhl mitkommt.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="fahrten" id="fahrten">
+    <h2>Und sonst fahren wir Sie auch</h2>
+    <dl>
+      <div><dt>Flughafen und Bahnhof</dt><dd>Hamburg, Bremen und Hannover. Nennen Sie uns Abflug oder Zug, dann planen wir die Abholzeit mit Ihnen.</dd></div>
+      <div><dt>Schülerfahrten</dt><dd>Der Weg zur Schule und wieder nach Hause.</dd></div>
+      <div><dt>Mit dem Rollstuhl</dt><dd>Zur Behandlung, zur Familie oder zum Einkaufen. Bitte bei der Bestellung angeben.</dd></div>
+      <div><dt>Alles andere</dt><dd>Feier, Termin, Besuch: in Scheeßel, in der Umgebung und weiter weg.</dd></div>
+    </dl>
+  </section>
+
+  <div class="strasse" aria-hidden="true"><canvas id="wagen"></canvas></div>
+
+  <section class="anfrage" id="anfrage">
+    <div class="anfrage-kopf">
+      <h2>Fahrt anfragen</h2>
+      <p>Für Fahrten heute rufen Sie bitte an. Für alle anderen füllen Sie die Felder aus, daraus entsteht eine fertige E-Mail an uns.</p>
+    </div>
+    <form id="formular" novalidate>
+      <div class="feld breit"><label for="von">Abholung</label><input id="von" name="von" autocomplete="street-address" placeholder="Straße und Ort"></div>
+      <div class="feld breit"><label for="nach">Ziel</label><input id="nach" name="nach" list="nach-liste" placeholder="Wohin soll es gehen?">
+        <datalist id="nach-liste"><option>Flughafen Hamburg</option><option>Flughafen Bremen</option><option>Flughafen Hannover</option><option>Hamburg Hbf</option><option>Klinikum Rotenburg</option></datalist></div>
+      <div class="feld"><label for="tag">Tag</label><input id="tag" name="tag" type="date"></div>
+      <div class="feld"><label for="zeit">Abholzeit</label><input id="zeit" name="zeit" type="time"></div>
+      <div class="feld"><label for="personen">Personen</label><select id="personen" name="personen"><option>1</option><option>2</option><option>3</option><option>4</option><option>mehr als 4</option></select></div>
+      <div class="feld"><label for="telefon">Telefon</label><input id="telefon" name="telefon" type="tel" autocomplete="tel"></div>
+      <div class="haken breit">
+        <label><input type="checkbox" name="rueck"> Auch zurück</label>
+        <label><input type="checkbox" name="rollstuhl"> Rollstuhl kommt mit</label>
+        <label><input type="checkbox" name="kasse"> Fahrt mit Verordnung</label>
+      </div>
+    </form>
+    <div class="zettel">
+      <h3>Ihre Anfrage</h3>
+      <output id="vorschau" form="formular"></output>
+      <p class="fehler" id="fehler" role="alert"></p>
+      <button class="knopf knopf-voll" type="submit" form="formular">E-Mail öffnen</button>
+      <p class="klein">Ihr Mailprogramm öffnet sich mit diesem Text. Diese Seite speichert nichts. Fest gebucht ist die Fahrt, wenn wir sie bestätigt haben.</p>
+    </div>
+  </section>
+
+  <section class="kontakt" id="kontakt">
+    <div class="kontakt-text">
+      <h2>Hier sind wir zu Hause</h2>
+      <p>Gelernt haben wir das Taxifahren bei der Taxi Brauns GmbH und der Taxi Hammerschmidt GmbH. Heute fahren wir in Scheeßel unter eigenem Namen. Geschäftsführer ist Ismail Karakas.</p>
+      <address>
+        <a class="gross" href="tel:+4942639850110">04263 9850110</a>
+        <a href="mailto:info@beeke-taxi.de">info@beeke-taxi.de</a>
+        <span>beeke Taxi GmbH<br>Harburger Str. 24<br>27383 Scheeßel</span>
+        <a href="https://www.openstreetmap.org/?mlat=53.17155&amp;mlon=9.48947#map=17/53.17155/9.48947" rel="noopener">Größere Karte öffnen</a>
+      </address>
+    </div>
+    <div class="ort">
+      <img src="bilder/scheessel.webp" width="2200" height="1700" loading="lazy" alt="Straßenkarte von Scheeßel, in der Mitte die Harburger Straße 24">
+      <p class="hier" aria-hidden="true">beeke Taxi</p>
+      <div class="heimkehr" aria-hidden="true">
+        <div class="ortstafel"><b>Scheeßel</b><span>Landkreis<br>Rotenburg (Wümme)</span></div>
+        <div class="pfosten"></div>
+      </div>
+      <p class="quelle">© <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap-Mitwirkende</a>, © <a href="https://openmaptiles.org/" rel="noopener">OpenMapTiles</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="fuss">
+  <span>beeke Taxi GmbH, Scheeßel</span>
+  <a href="impressum.html">Impressum</a>
+  <a href="datenschutz.html">Datenschutz</a>
+</footer>
+
+<a class="anrufleiste" href="tel:+4942639850110">04263 9850110 anrufen</a>
+
+<script src="karte-daten.js" defer></script>
+<script src="seite.js" defer></script>
+</body>
+</html>
